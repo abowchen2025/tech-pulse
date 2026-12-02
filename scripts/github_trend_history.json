@@ -1,41 +1,5 @@
 [
   {
-    "date": "2026-10-27",
-    "items": [
-      "makecindy/cindy"
-    ]
-  },
-  {
-    "date": "2026-10-28",
-    "items": [
-      "TauricResearch/TradingAgents"
-    ]
-  },
-  {
-    "date": "2026-10-29",
-    "items": [
-      "nightly-labs/openbot"
-    ]
-  },
-  {
-    "date": "2026-10-30",
-    "items": [
-      "CopilotKit/openbot"
-    ]
-  },
-  {
-    "date": "2026-10-31",
-    "items": [
-      "HKUDS/DeepTutor"
-    ]
-  },
-  {
-    "date": "2026-11-01",
-    "items": [
-      "vercel-labs/agent-desktop"
-    ]
-  },
-  {
     "date": "2026-11-02",
     "items": [
       "deepseek-ai/dsh-superagent-prototype"
@@ -135,6 +99,12 @@
     "date": "2026-11-26",
     "items": [
       "mvanhorn/last30days-skill"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "items": [
+      "NVIDIA/auto-ontology"
     ]
   }
 ]

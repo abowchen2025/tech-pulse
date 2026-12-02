@@ -1,45 +1,5 @@
 [
   {
-    "date": "2026-11-12",
-    "items": [
-      "gemini-robotics"
-    ]
-  },
-  {
-    "date": "2026-11-13",
-    "items": [
-      "frontier-ai",
-      "softbank"
-    ]
-  },
-  {
-    "date": "2026-11-14",
-    "items": [
-      "humanoid-robot",
-      "ai-chip"
-    ]
-  },
-  {
-    "date": "2026-11-15",
-    "items": [
-      "openai"
-    ]
-  },
-  {
-    "date": "2026-11-16",
-    "items": [
-      "unitree",
-      "export-control"
-    ]
-  },
-  {
-    "date": "2026-11-17",
-    "items": [
-      "amd",
-      "anthropic"
-    ]
-  },
-  {
     "date": "2026-11-18",
     "items": [
       "agile-robots",
@@ -98,6 +58,13 @@
     "items": [
       "xpeng",
       "export-control"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "items": [
+      "unitree",
+      "openai"
     ]
   }
 ]
