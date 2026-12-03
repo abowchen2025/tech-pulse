@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-18",
-    "items": [
-      "agile-robots",
-      "gemini"
-    ]
-  },
-  {
     "date": "2026-11-19",
     "items": [
       "toyota",
@@ -65,6 +58,13 @@
     "items": [
       "unitree",
       "openai"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "items": [
+      "humanoid-robot",
+      "ai-chip"
     ]
   }
 ]
