@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-19",
-    "items": [
-      "toyota",
-      "ai-lawsuit"
-    ]
-  },
-  {
     "date": "2026-11-20",
     "items": [
       "xpeng",
@@ -65,6 +58,13 @@
     "items": [
       "humanoid-robot",
       "ai-chip"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "items": [
+      "aws",
+      "minimax"
     ]
   }
 ]
