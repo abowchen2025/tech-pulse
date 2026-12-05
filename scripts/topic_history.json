@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-20",
-    "items": [
-      "xpeng",
-      "openai"
-    ]
-  },
-  {
     "date": "2026-11-21",
     "items": [
       "humanoid-robot",
@@ -65,6 +58,13 @@
     "items": [
       "aws",
       "minimax"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "items": [
+      "export-controls",
+      "cognition"
     ]
   }
 ]
