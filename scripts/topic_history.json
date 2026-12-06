@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-21",
-    "items": [
-      "humanoid-robot",
-      "chip-export-control"
-    ]
-  },
-  {
     "date": "2026-11-22",
     "items": [
       "boston-dynamics",
@@ -65,6 +58,12 @@
     "items": [
       "export-controls",
       "cognition"
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "items": [
+      "eu-ai-act"
     ]
   }
 ]
