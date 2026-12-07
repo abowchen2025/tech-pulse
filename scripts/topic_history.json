@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-22",
-    "items": [
-      "boston-dynamics",
-      "chip-backed-debt"
-    ]
-  },
-  {
     "date": "2026-11-23",
     "items": [
       "nvidia"
@@ -64,6 +57,13 @@
     "date": "2026-12-06",
     "items": [
       "eu-ai-act"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "items": [
+      "anthropic",
+      "qwen4"
     ]
   }
 ]
