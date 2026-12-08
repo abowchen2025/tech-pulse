@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-23",
-    "items": [
-      "nvidia"
-    ]
-  },
-  {
     "date": "2026-11-24",
     "items": [
       "amd"
@@ -64,6 +58,12 @@
     "items": [
       "anthropic",
       "qwen4"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "items": [
+      "humanoid-robot"
     ]
   }
 ]
