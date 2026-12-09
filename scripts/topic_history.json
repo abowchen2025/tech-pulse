@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-24",
-    "items": [
-      "amd"
-    ]
-  },
-  {
     "date": "2026-11-25",
     "items": [
       "embo",
@@ -64,6 +58,13 @@
     "date": "2026-12-08",
     "items": [
       "humanoid-robot"
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "items": [
+      "robot-dog",
+      "ai-chip"
     ]
   }
 ]
