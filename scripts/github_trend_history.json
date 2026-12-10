@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-09",
-    "items": [
-      "KKKKhazix/agent-autoloop"
-    ]
-  },
-  {
     "date": "2026-11-11",
     "items": [
       "google-deepmind/mujoco"
@@ -129,6 +123,12 @@
     "date": "2026-12-09",
     "items": [
       "NVIDIA/SkillSpector"
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "items": [
+      "jackwener/OpenCLI"
     ]
   }
 ]
