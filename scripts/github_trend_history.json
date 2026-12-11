@@ -130,5 +130,11 @@
     "items": [
       "jackwener/OpenCLI"
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "items": [
+      "hindsightai/hindsight"
+    ]
   }
 ]

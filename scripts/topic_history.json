@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-11-26",
-    "items": [
-      "xpeng",
-      "export-control"
-    ]
-  },
-  {
     "date": "2026-12-02",
     "items": [
       "unitree",
@@ -65,6 +58,13 @@
     "items": [
       "amd",
       "microsoft"
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "items": [
+      "nvidia",
+      "hugging-face"
     ]
   }
 ]
