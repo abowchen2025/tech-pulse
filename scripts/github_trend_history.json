@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-11",
-    "items": [
-      "google-deepmind/mujoco"
-    ]
-  },
-  {
     "date": "2026-11-12",
     "items": [
       "vercel-labs/agent-browser"
@@ -135,6 +129,12 @@
     "date": "2026-12-11",
     "items": [
       "hindsightai/hindsight"
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "items": [
+      "langbot-app/LangBot"
     ]
   }
 ]
