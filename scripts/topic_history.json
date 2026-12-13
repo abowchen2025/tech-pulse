@@ -73,5 +73,12 @@
       "anthropic",
       "chip-export-control"
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "items": [
+      "humanoid-robot",
+      "openai"
+    ]
   }
 ]
