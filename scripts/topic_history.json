@@ -80,5 +80,11 @@
       "humanoid-robot",
       "openai"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "items": [
+      "robotics-data"
+    ]
   }
 ]
