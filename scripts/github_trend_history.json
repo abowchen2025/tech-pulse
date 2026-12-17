@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-16",
-    "items": [
-      "QwenLM/qwen-code"
-    ]
-  },
-  {
     "date": "2026-11-18",
     "items": [
       "obra/superpowers"
@@ -135,6 +129,12 @@
     "date": "2026-12-16",
     "items": [
       "MervinPraison/PraisonAI"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "items": [
+      "heygen-com/hyperframes"
     ]
   }
 ]

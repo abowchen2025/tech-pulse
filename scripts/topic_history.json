@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-02",
-    "items": [
-      "unitree",
-      "openai"
-    ]
-  },
-  {
     "date": "2026-12-03",
     "items": [
       "humanoid-robot",
@@ -99,6 +92,12 @@
     "items": [
       "uipath",
       "agibot"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "items": [
+      "g20"
     ]
   }
 ]
