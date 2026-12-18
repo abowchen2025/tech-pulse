@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-03",
-    "items": [
-      "humanoid-robot",
-      "ai-chip"
-    ]
-  },
-  {
     "date": "2026-12-04",
     "items": [
       "aws",
@@ -98,6 +91,13 @@
     "date": "2026-12-17",
     "items": [
       "g20"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "items": [
+      "boston-dynamics",
+      "ai-lawsuit"
     ]
   }
 ]
