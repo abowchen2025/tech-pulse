@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-04",
-    "items": [
-      "aws",
-      "minimax"
-    ]
-  },
-  {
     "date": "2026-12-05",
     "items": [
       "export-controls",
@@ -98,6 +91,12 @@
     "items": [
       "boston-dynamics",
       "ai-lawsuit"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "items": [
+      "xpeng"
     ]
   }
 ]

@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-18",
-    "items": [
-      "obra/superpowers"
-    ]
-  },
-  {
     "date": "2026-11-20",
     "items": [
       "NVIDIA/SkillEvaluator"
@@ -141,6 +135,12 @@
     "date": "2026-12-18",
     "items": [
       "commaai/openpilot"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "items": [
+      "google-gemini/gemini-skills"
     ]
   }
 ]
