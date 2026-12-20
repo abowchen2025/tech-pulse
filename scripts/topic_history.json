@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-05",
-    "items": [
-      "export-controls",
-      "cognition"
-    ]
-  },
-  {
     "date": "2026-12-06",
     "items": [
       "eu-ai-act"
@@ -97,6 +90,13 @@
     "date": "2026-12-19",
     "items": [
       "xpeng"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "items": [
+      "nvidia",
+      "export-control"
     ]
   }
 ]
