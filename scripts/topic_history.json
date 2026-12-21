@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-12-06",
-    "items": [
-      "eu-ai-act"
-    ]
-  },
-  {
     "date": "2026-12-07",
     "items": [
       "anthropic",
@@ -97,6 +91,13 @@
     "items": [
       "nvidia",
       "export-control"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "items": [
+      "physical-intelligence",
+      "enterprise-agent"
     ]
   }
 ]
