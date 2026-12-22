@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-07",
-    "items": [
-      "anthropic",
-      "qwen4"
-    ]
-  },
-  {
     "date": "2026-12-08",
     "items": [
       "humanoid-robot"
@@ -98,6 +91,13 @@
     "items": [
       "physical-intelligence",
       "enterprise-agent"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "items": [
+      "ubtech",
+      "deepseek"
     ]
   }
 ]

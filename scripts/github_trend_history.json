@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-11-20",
-    "items": [
-      "NVIDIA/SkillEvaluator"
-    ]
-  },
-  {
-    "date": "2026-11-21",
-    "items": [
-      "homeassistant-ai/ha-mcp"
-    ]
-  },
-  {
     "date": "2026-11-22",
     "items": [
       "addyosmani/agent-skills"
@@ -147,6 +135,12 @@
     "date": "2026-12-20",
     "items": [
       "0x4m4/hexstrike-ai"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "items": [
+      "ag-ui-protocol/ag-ui"
     ]
   }
 ]
