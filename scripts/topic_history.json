@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-12-08",
-    "items": [
-      "humanoid-robot"
-    ]
-  },
-  {
     "date": "2026-12-09",
     "items": [
       "robot-dog",
@@ -98,6 +92,13 @@
     "items": [
       "ubtech",
       "deepseek"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "items": [
+      "x-humanoid",
+      "anthropic"
     ]
   }
 ]

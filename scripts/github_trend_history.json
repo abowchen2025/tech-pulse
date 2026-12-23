@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-22",
-    "items": [
-      "addyosmani/agent-skills"
-    ]
-  },
-  {
     "date": "2026-11-23",
     "items": [
       "HybridRobotics/supermimic"
@@ -141,6 +135,12 @@
     "date": "2026-12-22",
     "items": [
       "ag-ui-protocol/ag-ui"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "items": [
+      "NVIDIA/NOCA"
     ]
   }
 ]
