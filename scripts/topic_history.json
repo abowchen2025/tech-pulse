@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-09",
-    "items": [
-      "robot-dog",
-      "ai-chip"
-    ]
-  },
-  {
     "date": "2026-12-10",
     "items": [
       "amd",
@@ -99,6 +92,13 @@
     "items": [
       "x-humanoid",
       "anthropic"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "items": [
+      "perplexity",
+      "samsung-robot"
     ]
   }
 ]
