@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-24",
-    "items": [
-      "earthtojake/text-to-cad"
-    ]
-  },
-  {
     "date": "2026-11-26",
     "items": [
       "mvanhorn/last30days-skill"
@@ -141,6 +135,12 @@
     "date": "2026-12-24",
     "items": [
       "Taichu-AI/ZDTaichu5.1-4B"
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "items": [
+      "stablyai/orca"
     ]
   }
 ]

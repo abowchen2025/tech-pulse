@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-10",
-    "items": [
-      "amd",
-      "microsoft"
-    ]
-  },
-  {
     "date": "2026-12-11",
     "items": [
       "nvidia",
@@ -99,6 +92,12 @@
     "items": [
       "perplexity",
       "samsung-robot"
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "items": [
+      "chip-export"
     ]
   }
 ]
