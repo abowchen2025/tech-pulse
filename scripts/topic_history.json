@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-11",
-    "items": [
-      "nvidia",
-      "hugging-face"
-    ]
-  },
-  {
     "date": "2026-12-12",
     "items": [
       "anthropic",
@@ -98,6 +91,13 @@
     "date": "2026-12-25",
     "items": [
       "chip-export"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "items": [
+      "robotics-export",
+      "ai-chip-debt"
     ]
   }
 ]
