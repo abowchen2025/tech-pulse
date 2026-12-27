@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-12",
-    "items": [
-      "anthropic",
-      "chip-export-control"
-    ]
-  },
-  {
     "date": "2026-12-13",
     "items": [
       "humanoid-robot",
@@ -98,6 +91,12 @@
     "items": [
       "robotics-export",
       "ai-chip-debt"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "items": [
+      "openai"
     ]
   }
 ]
