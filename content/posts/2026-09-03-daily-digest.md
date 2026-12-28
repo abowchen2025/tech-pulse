@@ -16,7 +16,7 @@ draft: false
 ## Nvidia為什麼要砸35億美元投資聯發科？
 
 
-2026年8月31日，Nvidia和聯發科大幅擴充套件合作關係，Nvidia投資35億美元購買聯發科可轉換公司債，臺灣晶片設計公司則計畫採用NVLink Fusion作為打造客製AI加速器的基礎
+2026年8月31日，Nvidia和聯發科大幅擴充套件合作關係，Nvidia投資35億美元購買聯發科可轉換公司債，台灣晶片設計公司則計畫採用NVLink Fusion作為打造客製AI加速器的基礎
 ，而
 這筆投資金額也獲得路透社獨立證實
 。這不是單純的財務入股，
@@ -40,7 +40,7 @@ NVLink Fusion讓客戶有了打造客製加速器晶片的基礎，整合NVLink�
 ## Cisco讓9萬名員工人手一個AI Agent，這代表什麼？
 
 企業匯入AI Agent的討論已經吵了兩年多，但大多停留在小規模試點。Cisco這次動作不小：
-Cisco執行副總裁Thimaya Subaiya宣佈將自研AI助理MyAgent推廣到全公司9萬名員工，這套系統建立在Cisco安全、受治理、多模型通用的AI平臺Circuit之上，讓員工能存取經核准的大型語言模型、代理人與企業資料
+Cisco執行副總裁Thimaya Subaiya宣佈將自研AI助理MyAgent推廣到全公司9萬名員工，這套系統建立在Cisco安全、受治理、多模型通用的AI平台Circuit之上，讓員工能存取經核准的大型語言模型、代理人與企業資料
 。功能面上，
 MyAgent能在Outlook、Webex、Jira、SharePoint等應用程式中執行受監督的自主工作流程，讓員工只需設定目標，系統就能協調完成所需步驟並跨系統串連
 。

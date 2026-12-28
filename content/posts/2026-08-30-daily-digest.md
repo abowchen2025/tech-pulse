@@ -1,7 +1,7 @@
 ---
 title: "機器狗機器人一夕爆紅：Unitree暴漲629%背後，中美角力全面開打"
 date: 2026-08-30T09:00:00+08:00
-description: "Unitree上市狂飆629%、FCC禁機器人進口、LLM發布潮、臺灣AI治理進入落地期"
+description: "Unitree上市狂飆629%、FCC禁機器人進口、LLM發布潮、台灣AI治理進入落地期"
 tags: ["physical-ai", "ai-policy", "unitree", "fcc"]
 glossary_term: "Physical AI"
 draft: false
@@ -11,7 +11,7 @@ draft: false
 - 中國機器人巨頭Unitree在上海科創板掛牌首日股價暴漲逾600%，市值衝上約530億美元，DeepSeek也是投資人之一。
 - 美國FCC上月才把外國製人形機器人、四足機器人列入「禁購清單」，北京同時間開辦世界機器人大會與人形機器人運動會，中美機器人賽局白熱化。
 - 8月成了「模型發布月」，GLM-5.3、DeepSeek V4 Flash、Gemini 3.7 Flash、Claude Opus 5接連登場，湯森路透甚至自砸4千萬美元練出專屬LLM。
-- AI Agent已從實驗走進企業production環境，但「誰該為Agent犯的錯負責」的治理缺口正浮現；臺灣AI基本法也同步邁入落地階段。
+- AI Agent已從實驗走進企業production環境，但「誰該為Agent犯的錯負責」的治理缺口正浮現；台灣AI基本法也同步邁入落地階段。
 
 ## 機器狗霸主變身兆元新星？Unitree上市首日暴漲629%代表什麼
 中國機器人廠Unitree Robotics本月19日在上海證交所科創板掛牌，開盤股價較發行價暴漲629%，
@@ -35,7 +35,7 @@ FCC已禁止進口外國製造的人形機器人裝置與電力變流器，理�
 中國外交部發言人毛寧在北京對記者表示，將採取「一切必要措施」捍衛中國企業利益，並稱「保護主義不會讓美國更具競爭力，只會損害美國企業與消費者的利益」
 。
 
-幾乎在同一時間，北京則展現截然不同的產業氣氛。根據臺灣科技媒體iThome報導，
+幾乎在同一時間，北京則展現截然不同的產業氣氛。根據台灣科技媒體iThome報導，
 第二屆世界人形機器人運動會在北京登場，北京人形機器人創新中心研發的天工Ultra在100公尺與400公尺成績均快於現行人類男子世界紀錄
 。一邊是政策禁運築牆，一邊是萬人矚目的機器人運動會與資本狂歡，正好凸顯這場競賽已經超越單純的技術比拚，變成國家戰略層次的角力。
 
@@ -74,9 +74,9 @@ Google發布的Gemini 3.7 Flash，是針對軟體開發、Agent任務與檔案�
 AWS GenAI GTM下世代開發者體驗總監Rory Richardson指出，去年AWS開始談論Agent，今年則進一步聚焦如何讓Agent真正進入生產環境，企業要的不只是能回答問題的聊天機器人，而是能規畫任務、呼叫工具、分析企業資料，並自主完成工作的AI代理
 ，顯示廠商策略重心已從「比模型」轉向「補齊Agent上線所需的治理與安全護欄」。
 
-## 臺灣AI基本法邁入落地期，跟歐盟、美國、日本比較差在哪
-把視角拉回臺灣，今年AI政策的重點不是「又多一份檔案」，而是制度真的開始運作。有分析整理指出，
-2026年1月《人工智慧基本法》公佈後，5月以後一系列配套制度開始密集出現，臺灣AI治理正從「原則與立法」正式進入「風險評估、內控、人才、教育與實際應用」的落地階段
+## 台灣AI基本法邁入落地期，跟歐盟、美國、日本比較差在哪
+把視角拉回台灣，今年AI政策的重點不是「又多一份檔案」，而是制度真的開始運作。有分析整理指出，
+2026年1月《人工智慧基本法》公佈後，5月以後一系列配套制度開始密集出現，台灣AI治理正從「原則與立法」正式進入「風險評估、內控、人才、教育與實際應用」的落地階段
 ，且
 2028年1月前，各目的事業主管機關須完成主管領域的AI風險管理規範、產業指引及必要法規調適
 。
@@ -91,7 +91,7 @@ AWS GenAI GTM下世代開發者體驗總監Rory Richardson指出，去年AWS開�
 把這幾則新聞放在一起看，我感受到的是一種「速度落差」的焦慮感。機器人與模型的進化速度以「週」為單位在跳動——Unitree一天股價翻六倍、模型一個月發十四款——但治理與究責機制卻還在用「年」為單位緩慢跟進。FCC的機器人禁運與北京的世界機器人運動會同步登場，某種程度上也象徵著各國已經放棄「先講清楚規則再發展」的舊思路，改成邊衝刺邊築牆。對一般使用者跟企業來說，這代表接下來要習慣的不是穩定的技術環境，而是「規則本身也在被實驗」的常態。
 
 ## 明天值得關注
-接下來幾週值得緊盯Unitree股價能否穩住高檔本益比，以及是否有更多國家跟進美國對中國機器人的准入限制；同時，隨著EU AI Act高風險系統規則延後到2027年底才適用，中小企業合規壓力是否真的減輕，也是觀察重點。臺灣這邊，各主管機關針對金融、醫療等領域制定的AI風險管理規範細節，將是後續是否真正落地的關鍵指標。
+接下來幾週值得緊盯Unitree股價能否穩住高檔本益比，以及是否有更多國家跟進美國對中國機器人的准入限制；同時，隨著EU AI Act高風險系統規則延後到2027年底才適用，中小企業合規壓力是否真的減輕，也是觀察重點。台灣這邊，各主管機關針對金融、醫療等領域制定的AI風險管理規範細節，將是後續是否真正落地的關鍵指標。
 
 ## 今日 GitHub Trend
 **[pollen-robotics/microduck](https://github.com/pollen-robotics/microduck)** — Rust專案目前約1.7k星、200 fork，8月27日剛上線即持續更新。這是Hugging Face旗下Pollen Robotics推出的399美元開源雙足機器人「Microduck」的核心程式碼，
@@ -132,7 +132,7 @@ DeepSeek AI開發的開源Agent框架，採「一切皆外掛」架構，並由C
 - [Thomson Reuters Leverages its World-Class Data Assets to Launch Its Own Frontier Model](https://www.thomsonreuters.com/en/press-releases/2026/august/thomson-reuters-leverages-its-world-class-data-assets-to-launch-its-own-frontier-model)
 - [AI Agent News August 2026: Latest Breakthroughs — Skycrumbs Blog](https://skycrumbs.com/blog/ai-agents-news-august-2026)
 - [AWS宣佈2026進入Agent AI元年 | iThome](https://www.ithome.com.tw/news/177348)
-- [CCChen 0805 AI更新整理｜2026臺灣AI治理進入落地期 - Vocus](https://vocus.cc/article/6a72b810fd8978000157d077)
+- [CCChen 0805 AI更新整理｜2026台灣AI治理進入落地期 - Vocus](https://vocus.cc/article/6a72b810fd8978000157d077)
 - [Deepfakes-as-a-Service Meets State Laws - Jones Walker LLP](https://www.joneswalker.com/en/insights/blogs/ai-law-blog/deepfakes-as-a-service-meets-state-laws-governing-synthetic-media-in-a-fragmente.html)
 - [What repos are trending on GitHub? - TechTarget](https://www.techtarget.com/it-infrastructure/tip/What-repos-are-trending-on-GitHub)
 - [GitHub - pollen-robotics/microduck](https://github.com/pollen-robotics/microduck)
