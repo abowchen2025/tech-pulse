@@ -53,6 +53,7 @@ def run_model(user_prompt, max_tokens, use_search=False):
     kwargs = dict(
         model=MODEL,
         max_tokens=max_tokens,
+        output_config={"effort": "high"},  # Sonnet 5.6 預設為 medium，維持 high 以確保文章品質
         messages=[{"role": "user", "content": user_prompt}],
     )
     if use_search:
