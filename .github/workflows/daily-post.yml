@@ -7,14 +7,20 @@ on:
         description: '沿用某次失敗 run 的原始輸出（填該 run 的編號，不會呼叫 API、不花費用）。留空則正常產生今日文章'
         required: false
         default: ''
+      backfill_dates:
+        description: '補發過去的文章，填日期並用空格分隔，例如 2026-11-27 2026-11-28。留空則正常產生今日文章'
+        required: false
+        default: ''
 
 permissions:
   contents: write
-  actions: write
+  actions: read
 
 jobs:
   generate:
     runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +41,20 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ABOW_CHEN_2025_TECH_PULSE_ANTHROPIC_API_KEY }}
           REUSE_RAW: ${{ inputs.reuse_run_id != '' && '1' || '0' }}
-        run: python scripts/generate_post.py
+          BACKFILL_DATES: ${{ inputs.backfill_dates }}
+        run: |
+          if [ -z "$BACKFILL_DATES" ]; then
+            python scripts/generate_post.py
+            exit
+          fi
+          # 補發：逐日產生，某一天失敗不影響其他天
+          failed=""
+          for d in $BACKFILL_DATES; do
+            echo "::group::補發 $d"
+            TARGET_DATE="$d" python scripts/generate_post.py || failed="$failed $d"
+            echo "::endgroup::"
+          done
+          echo "BACKFILL_FAILED=$failed" >> "$GITHUB_ENV"
 
       - name: 保存原始輸出（後續步驟失敗時可沿用，不必再付 API 費用）
         if: always()
@@ -47,14 +66,35 @@ jobs:
           if-no-files-found: ignore
 
       - name: 提交並推送
+        id: push
+        env:
+          BACKFILL_DATES: ${{ inputs.backfill_dates }}
         run: |
           git config user.name "tech-pulse-bot"
           git config user.email "bot@tech-pulse.local"
           git add content/posts/ scripts/github_trend_history.json scripts/topic_history.json
-          git commit -m "每日文章：$(date -u +%Y-%m-%d)" || echo "沒有變更"
+          if [ -n "$BACKFILL_DATES" ]; then
+            msg="補發文章"
+          else
+            msg="每日文章：$(TZ=Asia/Taipei date +%Y-%m-%d)"
+          fi
+          git commit -m "$msg" || echo "沒有變更"
+          git pull --rebase origin main
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
 
-      - name: 觸發網站部署
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run hugo.yml
+      - name: 回報補發失敗的日期
+        if: ${{ env.BACKFILL_FAILED != '' }}
+        run: |
+          echo "::error::以下日期補發失敗：$BACKFILL_FAILED"
+          exit 1
+
+  # 部署放在同一次執行裡，部署失敗時整個 run 會顯示失敗，GitHub 才會寄通知信給你
+  deploy:
+    needs: generate
+    if: ${{ !cancelled() && needs.generate.outputs.pushed == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/hugo.yml

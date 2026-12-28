@@ -10,9 +10,14 @@ import opencc
 
 client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
-MODEL = "claude-sonnet-5"
+MODEL = "claude-sonnet-5-6"
 
-today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+real_today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+
+# 補發模式：設定 TARGET_DATE（YYYY-MM-DD）時，改為產生指定日期的文章；留空則產生今天的文章
+TARGET_DATE = os.environ.get("TARGET_DATE", "").strip()
+IS_BACKFILL = bool(TARGET_DATE)
+today = TARGET_DATE or real_today
 today_date = date.fromisoformat(today)
 
 TREND_HISTORY_FILE = Path("scripts/github_trend_history.json")
@@ -27,7 +32,7 @@ FIXED_CATEGORY_TAGS = {"physical-ai", "generative-ai", "ai-agent", "ai-policy"}
 # 原始輸出保存位置：主流程呼叫 API 成功後立刻存檔，
 # 後續任何檢查或程式失敗，都可以沿用這份輸出重跑，不必再付一次 API 費用
 RAW_DIR = Path("raw_output")
-RAW_FILE = RAW_DIR / "raw.md"
+RAW_FILE = RAW_DIR / (f"raw-{today}.md" if IS_BACKFILL else "raw.md")
 REUSE_RAW = os.environ.get("REUSE_RAW") == "1"
 
 # 偵測長段未翻譯英文句子（連續60字元以上的英文並以句號/驚嘆號/問號收尾），
@@ -183,6 +188,19 @@ def append_history(history_file, items, keep_days):
         json.dump(records, f, ensure_ascii=False, indent=2)
 
 
+def neighbor_topics(days):
+    """補發模式用：歷史紀錄檔只保留近期資料，改從前後幾天文章的 tags 取得已報導過的主題"""
+    topics = set()
+    for offset in range(-days, days + 1):
+        path = Path(f"content/posts/{today_date + timedelta(days=offset)}-daily-digest.md")
+        if offset == 0 or not path.exists():
+            continue
+        m = re.search(r"^tags:\s*\[(.*?)\]", path.read_text(encoding="utf-8"), re.MULTILINE)
+        if m:
+            topics.update(t.strip().strip("\"'") for t in m.group(1).split(","))
+    return sorted(t for t in topics if t and t.lower() not in FIXED_CATEGORY_TAGS)
+
+
 def build_prompt():
     recent_repos = load_recent(TREND_HISTORY_FILE, TREND_DISPLAY_DAYS)
     trend_avoid_note = ""
@@ -191,15 +209,39 @@ def build_prompt():
             TREND_DISPLAY_DAYS, "、".join(recent_repos)
         )
 
-    recent_topics = load_recent(TOPIC_HISTORY_FILE, TOPIC_DISPLAY_DAYS)
+    if IS_BACKFILL:
+        recent_topics = neighbor_topics(TOPIC_DISPLAY_DAYS)
+    else:
+        recent_topics = load_recent(TOPIC_HISTORY_FILE, TOPIC_DISPLAY_DAYS)
     topic_avoid_note = ""
     if recent_topics:
         topic_avoid_note = "以下公司/主題最近{}天已經是文章的新聞主角：{}。今天請優先選擇其他公司/主題作為新聞重點；如果這些公司/主題有重大新進展值得繼續追蹤，可以再次提及，但只能作為次要新聞角度帶過，並且必須明確說明「相較先前報導，這次新進展是什麼」，不能重複講已經講過的舊資訊。".format(
             TOPIC_DISPLAY_DAYS, "、".join(recent_topics)
         )
 
-    return """你是「產業脈動追蹤網站」(tech-pulse) 的每日內容產生器。
+    if IS_BACKFILL:
+        # GitHub Trending 只有當下的榜單，查不到過去某一天的內容，補發時整段省略，避免寫出不實資訊
+        trend_instruction = "這篇是補發文章，不需要 GitHub Trend 段落，也不要搜尋 GitHub Trending。"
+        trend_section = ""
+        footer = f"這份快報由 AI 根據上方引用來源整理，為 {real_today} 補發的 {today} 文章。"
+        backfill_note = f"""
+【補發模式，優先於其他所有指示】
+這是補發 {today} 的文章。以下提到的「今天」一律指 {today}：
+- 只採用 {today_date - timedelta(days=3)} 到 {today} 之間發布的新聞，搜尋時請在關鍵字加上年月日縮小範圍，並確認每則報導的發布日期。
+- 不可以寫入 {today} 之後才發生或才公布的事，包含「明天值得關注」段落，也不要提到後來的結果。
+- 找不到符合日期的新聞時就少寫幾則，不要用日期不符的新聞湊數。
+"""
+    else:
+        trend_instruction = """另外搜尋今天實際的 GitHub Trending 頁面（https://github.com/trending，可加上 since=daily 或 since=weekly 參數），找1個真正當前上榜、跟以上四大主題相關的開源專案，找到明顯符合的就停止，不用比較多個候選。只需要用1次額外搜尋確認選中的專案「近期真的有新版本發布、功能更新、或star數在近期明顯增長」，不要重複查證。如果完全找不到任何真正當前上榜且相關的專案，這個段落可以整段省略，不要為了湊數勉強放進不符合條件的專案。""" + trend_avoid_note
+        trend_section = """## 今日 GitHub Trend
+（1個相關開源專案，格式：**[專案完整名稱](GitHub連結網址)** — 星數與近期成長幅度，接著1-2句說明為何入選/值得關注。星數與成長數字須來自實際搜尋結果，不要憑空估計。若無符合條件的專案則整段省略）
 
+"""
+        footer = "這份快報由 AI 根據上方引用來源整理，每日 08:00 自動發佈。"
+        backfill_note = ""
+
+    return """你是「產業脈動追蹤網站」(tech-pulse) 的每日內容產生器。
+{backfill_note}
 【成本控制原則，優先於其他所有指示】
 整個內容蒐集階段，搜尋次數合計請控制在8次以內。優先用較少但精準的搜尋涵蓋需求，可以合併關鍵字、一次搜尋涵蓋多個子主題，不需要每個子主題都個別搜尋一次，也不需要為了「確認得更完整」而重複搜尋類似的關鍵字。
 
@@ -216,7 +258,7 @@ def build_prompt():
 - 避免來源集中在單一國家的內容農場或訂閱聚合平台，優先選有具名記者、有公信力的原始報導
 - 報導中國相關新聞時，優先採用國際第三方媒體的報導角度，若引用中國本地媒體或企業官方發布，需保持查證與批判距離，不逕自複述業者自身的宣傳成就
 
-另外搜尋今天實際的 GitHub Trending 頁面（https://github.com/trending，可加上 since=daily 或 since=weekly 參數），找1個真正當前上榜、跟以上四大主題相關的開源專案，找到明顯符合的就停止，不用比較多個候選。只需要用1次額外搜尋確認選中的專案「近期真的有新版本發布、功能更新、或star數在近期明顯增長」，不要重複查證。如果完全找不到任何真正當前上榜且相關的專案，這個段落可以整段省略，不要為了湊數勉強放進不符合條件的專案。{trend_avoid_note}
+{trend_instruction}
 
 【第二步：整理成文章】
 從第一步蒐集到的候選新聞中，只挑出全部類別加總後最重要的2-3則，實際寫成獨立段落——不用把每個找到的候選都寫進文章，只寫真正最值得關注的2-3則。全文必須用繁體中文台灣用語撰寫，即使引用的新聞來源是英文報導，也必須完整翻譯、改寫成通順的中文，絕對不可以保留任何未翻譯的英文句子或段落直接混雜在中文內文中——單獨的專有名詞、產品名稱、公司名稱可以維持英文原文（例如 OpenAI、Agents API），但完整的英文句子一律要翻譯成中文，這是硬性規則。格式如下（只回傳這份 Markdown，不要加任何說明文字或程式碼框）：
@@ -254,10 +296,7 @@ draft: false
 ## 明天值得關注
 （一段前瞻性內容）
 
-## 今日 GitHub Trend
-（1個相關開源專案，格式：**[專案完整名稱](GitHub連結網址)** — 星數與近期成長幅度，接著1-2句說明為何入選/值得關注。星數與成長數字須來自實際搜尋結果，不要憑空估計。若無符合條件的專案則整段省略）
-
-## 常見問題 FAQ
+{trend_section}## 常見問題 FAQ
 
 ### <問題1>
 <回答>
@@ -270,14 +309,30 @@ draft: false
 
 ---
 
-> 這份快報由 AI 根據上方引用來源整理，每日 08:00 自動發佈。
-""".format(today=today, topic_avoid_note=topic_avoid_note, trend_avoid_note=trend_avoid_note)
+> {footer}
+""".format(
+        today=today,
+        backfill_note=backfill_note,
+        topic_avoid_note=topic_avoid_note,
+        trend_instruction=trend_instruction,
+        trend_section=trend_section,
+        footer=footer,
+    )
 
 
 def main():
+    if IS_BACKFILL:
+        if today >= real_today:
+            print(f"錯誤：補發日期 {today} 必須早於今天 {real_today}")
+            sys.exit(1)
+        if Path(f"content/posts/{today}-daily-digest.md").exists():
+            print(f"{today} 已經有文章，略過補發（不呼叫 API）")
+            return
+        print(f"補發模式：{today}")
+
     if REUSE_RAW:
         if not RAW_FILE.exists():
-            print("錯誤：指定沿用先前輸出，但找不到 raw_output/raw.md")
+            print("錯誤：指定沿用先前輸出，但找不到 " + str(RAW_FILE))
             sys.exit(1)
         raw_markdown = RAW_FILE.read_text(encoding="utf-8")
         print(f"沿用先前的原始輸出（{len(raw_markdown)} 字元），不呼叫 API")
@@ -291,12 +346,15 @@ def main():
         if response.stop_reason == "max_tokens":
             print("錯誤：回應在 max_tokens 被截斷，內容不完整，不寫入檔案")
             sys.exit(1)
+        if response.stop_reason != "end_turn":
+            print(f"錯誤：模型未正常寫完（stop_reason: {response.stop_reason}，{getattr(response, 'stop_details', None)}），不寫入檔案")
+            sys.exit(1)
 
         raw_markdown = extract_markdown(response)
         if raw_markdown:
             RAW_DIR.mkdir(parents=True, exist_ok=True)
             RAW_FILE.write_text(raw_markdown, encoding="utf-8")
-            print("已保存原始輸出到 raw_output/raw.md（後續檢查失敗時可沿用，不用再付 API 費用）")
+            print(f"已保存原始輸出到 {RAW_FILE}（後續檢查失敗時可沿用，不用再付 API 費用）")
 
     markdown = converter.convert(raw_markdown)
 
@@ -334,30 +392,35 @@ def main():
         markdown = markdown.replace(GARBLED_CHAR, "")
         print(f"::warning::仍有 {count} 個亂碼字元無法自動還原，已移除，請人工確認文章內容")
 
-    trend_match = re.search(r"## 今日 GitHub Trend\n(.*?)(?=\n## |\Z)", markdown, re.DOTALL)
-    if trend_match:
-        mentioned_repos = sorted(set(re.findall(r"github\.com/([\w.\-]+/[\w.\-]+)", trend_match.group(1))))
-        if mentioned_repos:
-            append_history(TREND_HISTORY_FILE, mentioned_repos, TREND_KEEP_DAYS)
-            print(f"記錄本次 GitHub Trend 選中：{', '.join(mentioned_repos)}")
-    else:
-        print("提示：本次文章沒有 GitHub Trend 段落（可能是找不到符合條件的專案），未更新歷史紀錄")
+    # 補發舊文章時不寫入歷史紀錄，避免影響之後每日文章的去重複判斷
+    if not IS_BACKFILL:
+        trend_match = re.search(r"## 今日 GitHub Trend\n(.*?)(?=\n## |\Z)", markdown, re.DOTALL)
+        if trend_match:
+            mentioned_repos = sorted(set(re.findall(r"github\.com/([\w.\-]+/[\w.\-]+)", trend_match.group(1))))
+            if mentioned_repos:
+                append_history(TREND_HISTORY_FILE, mentioned_repos, TREND_KEEP_DAYS)
+                print(f"記錄本次 GitHub Trend 選中：{', '.join(mentioned_repos)}")
+        else:
+            print("提示：本次文章沒有 GitHub Trend 段落（可能是找不到符合條件的專案），未更新歷史紀錄")
 
-    tags_match = re.search(r'tags:\s*\[(.*?)\]', markdown)
-    if tags_match:
-        raw_tags = [t.strip().strip('"').strip("'") for t in tags_match.group(1).split(",")]
-        specific_topics = [t for t in raw_tags if t and t.lower() not in FIXED_CATEGORY_TAGS]
-        if specific_topics:
-            append_history(TOPIC_HISTORY_FILE, specific_topics, TOPIC_KEEP_DAYS)
-            print(f"記錄本次新聞主題：{', '.join(specific_topics)}")
-    else:
-        print("警告：找不到 tags 欄位，本次未更新主題歷史紀錄")
+        tags_match = re.search(r'tags:\s*\[(.*?)\]', markdown)
+        if tags_match:
+            raw_tags = [t.strip().strip('"').strip("'") for t in tags_match.group(1).split(",")]
+            specific_topics = [t for t in raw_tags if t and t.lower() not in FIXED_CATEGORY_TAGS]
+            if specific_topics:
+                append_history(TOPIC_HISTORY_FILE, specific_topics, TOPIC_KEEP_DAYS)
+                print(f"記錄本次新聞主題：{', '.join(specific_topics)}")
+        else:
+            print("警告：找不到 tags 欄位，本次未更新主題歷史紀錄")
 
     # 檔名日期以文章 front matter 的 date 為準（沿用先前輸出、隔天才補跑時，日期才不會錯亂）
     post_date = today
     date_match = re.search(r"^date:\s*(\d{4}-\d{2}-\d{2})", markdown, re.MULTILINE)
-    if date_match:
+    if date_match and not IS_BACKFILL:
         post_date = date_match.group(1)
+
+    if IS_BACKFILL:
+        markdown = re.sub(r"^date:.*$", f"date: {today}T09:00:00+08:00", markdown, count=1, flags=re.MULTILINE)
 
     filename = f"content/posts/{post_date}-daily-digest.md"
     with open(filename, "w", encoding="utf-8") as f:

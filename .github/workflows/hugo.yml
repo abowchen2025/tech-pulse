@@ -4,6 +4,7 @@ on:
   push:
     branches: ['main']
   workflow_dispatch:
+  workflow_call:  # 由 daily-post.yml 呼叫
 
 permissions:
   contents: read
@@ -20,11 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main  # 由每日文章流程呼叫時，才抓得到剛 commit 的新文章
           submodules: recursive
       - uses: actions/configure-pages@v5
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          # 固定版本：0.173.0 起移除 PaperMod 仍在使用的語法，會導致 build 失敗
+          # 要升級時，先在本機用新版跑過 hugo 確認沒有 ERROR 再改這裡
+          hugo-version: '0.172.4'
           extended: true
       - name: Build
         run: hugo --minify

@@ -1,0 +1,39 @@
+name: 檢查新模型
+
+on:
+  schedule:
+    - cron: '17 1 * * 1'  # 每週一台灣時間 09:17（GitHub 排程可能延後，這裡不影響）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install anthropic
+
+      - name: 查詢模型清單
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ABOW_CHEN_2025_TECH_PULSE_ANTHROPIC_API_KEY }}
+        run: python scripts/check_model.py
+
+      - name: 建立 Issue 通知（同一個模型只通知一次）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -f issue_title.txt ] || exit 0
+          title="$(cat issue_title.txt)"
+          if gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "已通知過，略過"
+            exit 0
+          fi
+          gh issue create --title "$title" --body-file issue_body.md --assignee "$GITHUB_REPOSITORY_OWNER"
