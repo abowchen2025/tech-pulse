@@ -46,7 +46,44 @@ GARBLED_CHAR = "\ufffd"
 # 只有亂碼、沒有英文的行，修復後與原文相似度需達此門檻，避免模型順手改寫整行
 GARBLED_ONLY_MIN_SIMILARITY = 0.9
 
-converter = opencc.OpenCC('s2twp')
+_s2twp = opencc.OpenCC('s2twp')
+_s2tw = opencc.OpenCC('s2tw')
+CJK_PATTERN = re.compile(r"[\u4e00-\u9fff]")
+# 一行裡簡體字占比達此門檻，才視為整句簡體（例如直接引用的簡體標題），連同用詞一起轉換
+SIMPLIFIED_LINE_RATIO = 0.15
+
+
+def is_simplified_only(ch):
+    """是否為台灣不使用的簡體字（如「树」）。
+
+    Big5 常用字集（0xA440-0xC67E）裡的字，如「台、后、里、了」，繁體也會用，一律不轉。
+    """
+    if _s2tw.convert(ch) == ch:
+        return False
+    try:
+        code = int.from_bytes(ch.encode("big5"), "big")
+    except UnicodeEncodeError:
+        return True
+    return not 0xA440 <= code <= 0xC67E
+
+
+def to_traditional(text):
+    """只轉換真正的簡體內容。
+
+    原本整篇套用 s2twp，會把正確的台灣用語再轉一次而改錯，
+    例如 權限→許可權、演算法→演演算法、導入→匯入、對象→物件。
+    """
+    out = []
+    for line in text.split("\n"):
+        cjk = CJK_PATTERN.findall(line)
+        simplified = {c for c in cjk if is_simplified_only(c)}
+        count = sum(c in simplified for c in cjk)
+        if cjk and count / len(cjk) >= SIMPLIFIED_LINE_RATIO:
+            line = _s2twp.convert(line).replace("臺", "台")
+        elif simplified:
+            line = "".join(_s2tw.convert(c) if c in simplified else c for c in line)
+        out.append(line)
+    return "\n".join(out)
 
 
 def run_model(user_prompt, max_tokens, use_search=False):
@@ -158,7 +195,7 @@ def repair_problem_lines(md, problems):
             if ratio < GARBLED_ONLY_MIN_SIMILARITY:
                 print(f"略過第 {i + 1} 行：僅需還原亂碼字元，但修復後改動過大（相似度 {ratio:.2f}）")
                 continue
-        lines[i] = converter.convert(new_line)
+        lines[i] = to_traditional(new_line)
         changed += 1
     return "\n".join(lines), changed
 
@@ -379,7 +416,7 @@ def main():
             RAW_FILE.write_text(raw_markdown, encoding="utf-8")
             print(f"已保存原始輸出到 {RAW_FILE}（後續檢查失敗時可沿用，不用再付 API 費用）")
 
-    markdown = converter.convert(raw_markdown)
+    markdown = to_traditional(raw_markdown)
 
     if not markdown:
         print("錯誤：沒有抓到任何文字內容，不寫入檔案")
