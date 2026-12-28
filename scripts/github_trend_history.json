@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-11-26",
-    "items": [
-      "mvanhorn/last30days-skill"
-    ]
-  },
-  {
     "date": "2026-12-02",
     "items": [
       "NVIDIA/auto-ontology"
@@ -147,6 +141,12 @@
     "date": "2026-12-26",
     "items": [
       "ccch1mneyyy/dsh-Go"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "items": [
+      "anthropics/claude-code-action"
     ]
   }
 ]

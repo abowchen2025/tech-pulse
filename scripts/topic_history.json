@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-13",
-    "items": [
-      "humanoid-robot",
-      "openai"
-    ]
-  },
-  {
     "date": "2026-12-14",
     "items": [
       "robotics-data"
@@ -97,6 +90,12 @@
     "date": "2026-12-27",
     "items": [
       "openai"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "items": [
+      "humanoid-robot"
     ]
   }
 ]
