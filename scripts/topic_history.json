@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-16",
-    "items": [
-      "uipath",
-      "agibot"
-    ]
-  },
-  {
     "date": "2026-12-17",
     "items": [
       "g20"
@@ -97,6 +90,13 @@
     "items": [
       "google",
       "ai-chip"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "items": [
+      "export-control",
+      "anthropic"
     ]
   }
 ]
