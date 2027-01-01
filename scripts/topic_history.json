@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-12-17",
-    "items": [
-      "g20"
-    ]
-  },
-  {
     "date": "2026-12-18",
     "items": [
       "boston-dynamics",
@@ -97,6 +91,13 @@
     "items": [
       "export-control",
       "anthropic"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "items": [
+      "ai-companion",
+      "raise-act"
     ]
   }
 ]
