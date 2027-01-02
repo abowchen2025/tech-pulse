@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-12-02",
-    "items": [
-      "NVIDIA/auto-ontology"
-    ]
-  },
-  {
     "date": "2026-12-03",
     "items": [
       "HKUDS/CLI-Anything"
@@ -165,6 +159,12 @@
     "date": "2027-01-01",
     "items": [
       "BitterSecurity/Decepticon"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "items": [
+      "KeygraphHQ/shannon"
     ]
   }
 ]

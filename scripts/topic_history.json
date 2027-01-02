@@ -1,12 +1,5 @@
 [
   {
-    "date": "2026-12-18",
-    "items": [
-      "boston-dynamics",
-      "ai-lawsuit"
-    ]
-  },
-  {
     "date": "2026-12-19",
     "items": [
       "xpeng"
@@ -98,6 +91,13 @@
     "items": [
       "ai-companion",
       "raise-act"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "items": [
+      "cybersecurity",
+      "humanoid-robot"
     ]
   }
 ]
